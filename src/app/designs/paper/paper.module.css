@@ -1,0 +1,189 @@
+/* A Tufte-style page: a 55% text column with notes and figures hung in the right margin. */
+.paper {
+  --ink: #111;
+  --faint: #6b6b6b;
+  --rule: #d9d6c9;
+  --link: #8a1c1c;
+  min-height: 100vh;
+  background: #fffff8;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  .paper {
+    --ink: #ddd;
+    --faint: #999;
+    --rule: #3a3833;
+    --link: #e69a9a;
+    background: #151513;
+  }
+}
+
+.inner {
+  width: 87.5%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 5rem 0 6rem 10%;
+}
+
+.paper a {
+  color: var(--link);
+}
+
+.header,
+.section > p,
+.section > div,
+.section > h2,
+.section > ul {
+  width: 55%;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 3.4rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  margin: 1rem 0 3rem;
+  color: var(--faint);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.lead p:first-child::first-line {
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+
+.section h2 {
+  margin: 2.6rem 0 0.4rem;
+  font-size: 1.85rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.section h3 {
+  margin: 1.6rem 0 0.2rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.section p {
+  margin: 0 0 1rem;
+  hyphens: auto;
+}
+
+.ref {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.sidenote,
+.marginFigure {
+  float: right;
+  clear: right;
+  width: 50%;
+  margin-right: -60%;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.sidenote {
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  color: var(--faint);
+}
+
+.marginFigure {
+  /* the section is full width; line the figure up with the sidenotes (60.5%–88%) */
+  width: 27.5%;
+  margin: 0.4rem 12% 1.5rem 0;
+}
+
+.marginFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(0.15) sepia(0.12);
+}
+
+.marginFigure dl {
+  margin: 0.8rem 0 0;
+}
+
+.marginFigure dl div {
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.marginFigure dt {
+  color: var(--faint);
+  font-variant: all-small-caps;
+  letter-spacing: 0.05em;
+}
+
+.marginFigure dd {
+  margin: 0;
+}
+
+.projects {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+
+.projects li {
+  margin-bottom: 0.45rem;
+}
+
+.lang {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.colophon {
+  margin-top: 3rem !important;
+  color: var(--faint);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .inner {
+    width: auto;
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  .header,
+  .section > p,
+  .section > div,
+  .section > h2,
+  .section > ul {
+    width: 100%;
+  }
+
+  .header h1 {
+    font-size: 2.6rem;
+  }
+
+  .sidenote,
+  .marginFigure {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0.5rem 0 1rem 1rem;
+  }
+
+  .marginFigure {
+    max-width: 18rem;
+    margin-left: 0;
+  }
+}

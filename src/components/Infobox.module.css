@@ -1,0 +1,44 @@
+.card {
+  border: 1px solid var(--line);
+  background: var(--background);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  margin: 0;
+  padding: 1rem 1.25rem 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.card dl {
+  margin: 0;
+}
+
+.row {
+  padding: 0.65rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.row dt {
+  margin-bottom: 0.1rem;
+  color: var(--subtle);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.row dd {
+  margin: 0;
+}

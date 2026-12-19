@@ -1,0 +1,252 @@
+.split {
+  --ink: #1d1b16;
+  --muted: #6d675b;
+  --paper: #f2eee4;
+  --rule: #e2dccd;
+  --accent: #a2482b;
+  display: grid;
+  grid-template-columns: minmax(20rem, 36%) minmax(0, 1fr);
+  min-height: 100vh;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .split {
+    --ink: #ece7dc;
+    --muted: #a39d90;
+    --paper: #1d1b17;
+    --rule: #34312a;
+    --accent: #e08a6b;
+    background: #141310;
+  }
+}
+
+.split a {
+  color: var(--accent);
+}
+
+.panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+  padding: 3.5rem 3rem 2.5rem;
+  border-right: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.photo {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.name {
+  margin: 1.5rem 0 0;
+  font-size: 3.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.summary {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.nav ol {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a,
+.nav a:hover {
+  display: flex;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav li:last-child a {
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav a span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.main {
+  max-width: 50rem;
+  padding: 3.5rem 4.5rem 6rem;
+}
+
+.chapter {
+  padding-bottom: 3.5rem;
+}
+
+.chapter h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.chapter h2 span {
+  color: var(--accent);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lead {
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.chapter p {
+  margin: 0 0 1rem;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.when {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.timeline p {
+  margin: 0.2rem 0 0;
+}
+
+.place {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.pull {
+  margin: 2rem 0 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 3px solid var(--accent);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card,
+.card:hover {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem 1.3rem;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cardMeta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant: all-small-caps;
+  letter-spacing: 0.06em;
+}
+
+.cardTitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.cardDesc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    position: static;
+    height: auto;
+    padding: 2.5rem 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .main {
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

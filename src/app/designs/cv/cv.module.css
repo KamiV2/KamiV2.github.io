@@ -1,0 +1,248 @@
+.cv {
+  --ink: #222;
+  --muted: #666;
+  --accent: #244cca;
+  --link: #222;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cv {
+    --ink: #e4e4e4;
+    --muted: #aaa;
+    --accent: #a4bbff;
+    --link: #e4e4e4;
+    background: #111;
+  }
+}
+
+.cv a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.cv a:hover,
+.cv a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.cv a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.inner {
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 11vh, 7.5rem) 1.5rem 6rem;
+}
+
+.header {
+  padding-bottom: 1.6rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.header p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0 1.75rem;
+  padding: 1.375rem 0;
+}
+
+.block h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.block p {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  margin: 0 0 0.8rem;
+}
+
+.block p:last-child {
+  margin-bottom: 0;
+}
+
+.entry + .entry {
+  margin-top: 1.2rem;
+}
+
+.entryHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.entryHead h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.entry p {
+  margin: 0.1rem 0 0;
+}
+
+.date {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 3rem clamp(1.125rem, 6vw, 2rem) 4rem;
+  }
+
+  .block {
+    padding: 1.125rem 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .block h2 {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .date {
+    font-size: 0.9rem;
+  }
+}
+
+.folio .header,
+.ledger .header {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.ledger .header ul {
+  margin-bottom: 2rem;
+}
+
+/* Folio */
+.folio .cv {
+  --ink: #000;
+  --muted: #000a;
+  --link: #244cca;
+  --accent: #244cca;
+  background: #fff;
+}
+.folio .inner, .ledger .inner {
+  max-width: 48rem;
+  padding-top: clamp(3rem, 9vh, 7rem);
+}
+.folio .header h1 {
+  font-size: 2.9rem;
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.folio .header {
+  border-bottom: 1px solid #0003;
+  margin-bottom: .8rem;
+}
+.folio .block h2 {
+  color: var(--ink);
+  font-style: italic;
+}
+.folio .block h2::before {
+  content: "✳";
+  color: var(--link);
+  display: block;
+  font: 16px/1.5 var(--font-sans);
+}
+.folio .header ul { margin-bottom: 1.65rem }
+
+/* Ledger */
+.ledger .cv {
+  --ink: #000;
+  --muted: #000a;
+  --link: #244cca;
+  --accent: #244cca;
+  background: #fff;
+  counter-reset: chapter;
+}
+.ledger .header {
+  border-top: 3px solid var(--link);
+  padding-top: 1rem;
+}
+.ledger .header h1 {
+  font: 500 2rem/1.25 var(--font-sans);
+  letter-spacing: -.045em;
+}
+.ledger .header ul {
+  font: 14px/1.5 var(--font-sans);
+}
+.ledger .block {
+  counter-increment: chapter;
+  border-top: 1px solid #0003;
+  padding: 2rem 0;
+}
+.ledger .block h2, .ledger .date {
+  font: 12px/1.6 Menlo, monospace;
+  padding-top: .28rem;
+}
+.ledger .block h2 {color: var(--link)}
+.ledger .block h2::before {
+  content: counter(chapter, decimal-leading-zero) " / ";
+}
+@media (min-width: 641px) {
+  .ledger .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-bottom: 2rem;
+  }
+  .ledger .header ul {
+    grid-area: 1 / 2;
+    margin: 0;
+    align-items: center;
+  }
+  .ledger .header p {grid-column: 1 / -1}
+}
+@media (max-width: 640px) {
+  .folio .block h2::before {display:inline; margin-right:.5rem}
+}
