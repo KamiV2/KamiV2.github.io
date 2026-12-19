@@ -1,0 +1,87 @@
+.vim-container {
+    width: 80%;
+    height: 80%;
+    align-self: center;
+    justify-self: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: inherit;
+    border: 1px solid rgb(var(--text-color));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.vim-header {
+    height: 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    color: rgb(var(--text-color));
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding: 16px;
+    background-color: transparent;
+    font-weight: bold; /* Ensure the text is not bold */
+}
+
+.vim-content {
+    flex: 1;
+    overflow: auto;
+    line-height: 24px;
+    word-wrap: break-word; /* Handle long words in content */
+    overflow: hidden;
+}
+
+.vim-content a {
+    color: rgb(var(--link-color));
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.vim-line {
+    display: flex;
+    flex-direction: row; /* Keep the line number and content in a row */
+    align-items: flex-start; /* Ensure line number is aligned to the top of the content */
+    padding-bottom: 4px; /* Slight space between lines */
+    padding-top: 4px; /* Slight space between lines */
+    width: 100%;
+    color: rgb(var(--text-color));
+}
+.vim-line:hover {
+    background-color: rgba(var(--text-color), 0.2);
+}
+
+.vim-line p {
+    line-height: 24px; /* Ensure the line height matches the line number */
+    padding: 0;
+    margin: 0;
+    padding-right: 8px;
+}
+.line-number {
+    color: rgb(var(--text-color));
+    opacity: 0.2;
+    width: 48px; /* Fixed width for line numbers */
+    text-align: right;
+    margin-right: 10px; /* Space between the number and the line content */
+    display: inline-block;
+    vertical-align: top; /* Ensures the numbers align to the top */
+    white-space: nowrap; /* Prevents line numbers from breaking */
+    flex-grow: 0; /* Prevent the line number from growing */
+    flex-shrink: 0; /* Prevent the line number from shrinking */
+}
+
+.vim-footer {
+    height: 24px;
+    padding: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: calc(var(--font-size) * 0.8); /* Smaller font size */
+    color: rgb(var(--terminal-color));
+    background-color: rgb(var(--text-color));
+    font-weight: bold;
+}

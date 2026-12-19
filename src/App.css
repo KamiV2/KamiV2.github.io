@@ -1,38 +1,191 @@
+/* body, #root, #main-container {
+    color: rgb(var(--text-color));
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    --terminal-color: 0, 0, 0;
+    --text-color: 0, 255, 0;
+    --background-color: 30, 30, 30;
+    --link-color: 255, 100, 100;
+    background-color: rgb(var(--background-color));
+    --font-size: 24px;
+    font-size: var(--font-size);
+  } */
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+  background-color: rgb(var(--background-color));
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  height: 100%;
+  width: 100%;
 }
 
-.App-link {
-  color: #61dafb;
+  a {
+    color: rgb(var(--link-color));
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  h1 {
+    color: rgb(var(--text-color));
+  }
+
+  #username {
+    color: rgb(var(--text-color));
+  }
+  
+  .terminal {
+    width: 85%; /* Fixed width */
+    height: 85%; /* Fixed height */
+    overflow-y: auto;
+    background: rgb(var(--terminal-color));
+    padding: 24px;
+    padding-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 0 100px rgba(var(--text-color), 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .terminal-output {
+    width: 100%;
+    flex-grow: 1; /* Takes up remaining space */
+    overflow-y: auto; /* Scrollable if content exceeds height */
+  }
+
+  .terminal-form {
+    width: 100%;
+  }
+  
+  .terminal-input-box {
+    background: transparent;
+    border: none;
+    color: rgb(var(--text-color));
+    outline: none;
+    width: 50%;
+    font-family: inherit; 
+    font-size: inherit;  
+  }
+  
+  .terminal-input {
+    margin: 0;
+    padding: 0;
+    color: rgb(var(--text-color));    
+  }
+  .terminal-response {
+    margin: 0;
+    padding: 0;
+    color: rgb(var(--text-color));
+  }
+  
+  .prompt {
+    color: rgb(var(--text-color));
+  }
+
+  .contact-list ul {
+    list-style-type: none;  /* Remove default bullets */
+    padding: 0;  /* Remove padding from the list */
+    margin: 0;   /* Remove margin from the list */
+  }
+  
+  .contact-list li {
+    display: flex;  /* Align the text and link inline */
+    align-items: center;  /* Center-align the text and the link */
+    position: relative;  /* Positioning for the dash before the text */
+    padding-left: 20px;  /* Space for the dash to appear */
+  }
+  
+  .contact-list li::before {
+    content: "-";  /* Display a dash before each item */
+    position: absolute;
+    left: 0;  /* Align the dash to the left of the item */
+  }
+  
+  .contact-list a {
+    padding-left: 12px;  /* Space between the dash and the text */
+    padding-right: 12px;  /* Space between the text and the link */
+  }
+
+/* Light/Dark Mode Toggle Switch */
+.theme-switch {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  z-index: 1000;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 64px; /* 1.5x width */
+  height: 32px; /* 1.5x height */
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: none;
+  border: 2px solid rgb(var(--text-color));
+  transition: 0.4s;
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  box-sizing: border-box;
+  font-size: 12px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 24px; /* Adjust size for 1.5x scaling */
+  width: 24px; /* Adjust size for 1.5x scaling */
+  left: 2px; /* Adjust spacing */
+  background-color: rgb(var(--text-color));
+  transition: 0.4s;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+input:checked + .slider {
+  background-color: rgb(var(--terminal-color));
+}
+
+input:checked + .slider:before {
+  transform: translateX(32px); /* Adjust for 1.5x width */
+}
+
+.help ul {
+  list-style-type: none;  /* Remove default bullets */
+  padding: 0;  /* Remove padding from the list */
+  margin: 0;   /* Remove margin from the list */
+}
+
+.help li {
+  display: flex;  /* Align the text and link inline */
+  align-items: center;  /* Center-align the text and the link */
+  position: relative;  /* Positioning for the dash before the text */
+  padding-left: 20px;  /* Space for the dash to appear */
 }

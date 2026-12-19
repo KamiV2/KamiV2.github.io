@@ -1,0 +1,61 @@
+{
+  "about": [
+    "Welcome! My name is Karun Ram, and I'm a quant researcher at Optiver working on low-latency trading system strategy.",
+    "I grew up in Toronto, Canada and moved to Chennai, India when I was 9.",
+    "I recently graduated from Dartmouth College with a double major in Mathematics and Computer Science. Outside of my courses, I spent time doing research in theoretical CS in formal verification for distributed algorithms, worked as a teaching assistant in the CS department, and played lots of sports (recreationally) with friends.",
+    "More broadly, I enjoy all things problem-solving: whether it's solving a difficult conceptual math problem or building algorithms and software to tackle real-world issues. I also enjoy learning - I'm always looking for new things to learn and explore!",
+    "In my free time, I enjoy playing video games, solving puzzles, cooking, watching TV, reading murder mysteries, and weightlifting!",
+    "tl;dr: I love thinking about and solving challenging problems!"
+  ],
+  "work": [
+    {
+      "title": "Quantitative Researcher",
+      "company": "Optiver",
+      "companyLink": "https://www.optiver.com",
+      "dates": "Aug 2025 – Present",
+      "location": "Austin, TX, USA",
+      "description": "Delta One"
+    },
+    {
+      "title": "Quantitative Trading Intern",
+      "company": "Optiver",
+      "companyLink": "https://optiver.com",
+      "dates": "Jun 2024 - Aug 2024",
+      "location": "Chicago, IL, USA",
+      "description": "Options theory, trading bots, sim trading"
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Levo.ai",
+      "companyLink": "https://www.levo.ai",
+      "dates": "Jun 2022 - Aug 2022",
+      "location": "Pleasanton, CA, USA (remote)",
+      "description": "Identifying personal info in API data (Python)"
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Omega Analytics",
+      "companyLink": "https://www.omega-analytics.com",
+      "dates": "Sep 2020 - May 2021",
+      "location": "Bangalore, India (remote)",
+      "description": "Algorithm for railway route design (MATLAB)"
+    }
+  ],
+  "thesis": {
+    "flavor":"For my senior thesis, I worked on formal verification for a distributed data structure for the union-find object.",
+    "title": "Machine Verification of Correctness for a Concurrent Union-Find Object",
+    "advisor": "Siddhartha Jayanti",
+    "advisorLink": "https://sites.google.com/view/siddhartha-jayanti/",
+    "year": "2025",
+    "abstract": [
+      "We consider a family of near-optimal randomized multiprocessor implementations for the union-find problem due to Jayanti and Tarjan–known as the Jayanti-Tarjan Randomized-Linking (JT-RL) union-find objects–and provide the first formal and fully machine-verified proof of their strong linearizability (i.e., correctness).", 
+      "Our proof, written in TLA+ and verified using TLAPS, is intricate---spanning over 16,000 lines and organized into 20 theorems.",
+      "Further, our modelling of the object, and of the corresponding proof, introduces many novel methods---including type isomorphisms, modelling randomness, and using nondeterminism to weaken specifications---which could aid future machine-verification efforts.", 
+      "Finally, because the proof is machine-certified, engineers can deploy these efficient union-find implementations with a robust guarantee of their correctness, enabling their widespread use without the need to reason explicitly over their possible behaviors.",
+      ""
+    ],
+    "keywords": ["algorithm", "theory", "optimization"],
+    "link": "https://digitalcommons.dartmouth.edu/cs_senior_theses/53/",
+    "talkLink": ""  
+  }
+}
