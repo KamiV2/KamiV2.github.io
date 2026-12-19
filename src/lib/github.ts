@@ -1,4 +1,4 @@
-import { githubUser, hiddenRepos } from "@/content/site";
+import { githubUser, hiddenRepos } from "@/content/article";
 
 export type Repo = {
   id: number;
@@ -6,24 +6,23 @@ export type Repo = {
   html_url: string;
   description: string | null;
   language: string | null;
+  fork: boolean;
 };
 
-let request: Promise<Repo[]> | null = null;
-
 /**
- * Public repos for the site owner, minus `hiddenRepos`. The request is shared
- * across callers (and retried after a failure) so switching between the
- * terminal and the simple page doesn't burn GitHub's unauthenticated rate limit.
+ * Public repos, fetched at build time. Throws on failure so a GitHub outage
+ * fails the build (keeping the previous deploy live) instead of publishing an
+ * empty table. Set GITHUB_TOKEN to avoid the unauthenticated rate limit.
  */
-export function fetchRepos(): Promise<Repo[]> {
-  request ??= fetch(`https://api.github.com/users/${githubUser}/repos?per_page=100`)
-    .then((res) => {
-      if (!res.ok) throw new Error(`GitHub API responded with ${res.status}`);
-      return res.json() as Promise<Repo[]>;
-    })
-    .then((repos) => repos.filter((repo) => !hiddenRepos.includes(repo.name)));
-  request.catch(() => {
-    request = null;
+export async function getRepos(): Promise<Repo[]> {
+  const token = process.env.GITHUB_TOKEN;
+  const res = await fetch(`https://api.github.com/users/${githubUser}/repos?per_page=100&sort=pushed`, {
+    headers: {
+      Accept: "application/vnd.github+json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
   });
-  return request;
+  if (!res.ok) throw new Error(`GitHub API responded with ${res.status}: ${await res.text()}`);
+  const repos = (await res.json()) as Repo[];
+  return repos.filter((repo) => !repo.fork && !hiddenRepos.includes(repo.name));
 }

@@ -1,0 +1,39 @@
+.toc {
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.toc h2 {
+  margin: 0 0 0.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc ul ul {
+  padding-left: 1em;
+}
+
+.toc a {
+  display: flex;
+  gap: 0.5em;
+  padding: 0.25em 0;
+  color: var(--link);
+}
+
+.toc a.active {
+  color: var(--text);
+  font-weight: bold;
+}
+
+.number {
+  color: var(--muted);
+  font-weight: normal;
+}

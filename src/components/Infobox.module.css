@@ -1,0 +1,49 @@
+.infobox {
+  float: right;
+  clear: right;
+  width: 22em;
+  margin: 0 0 1em 1.4em;
+  padding: 0.2em;
+  border: 1px solid var(--border);
+  border-spacing: 0.2em;
+  background: var(--surface);
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+
+.infobox .title {
+  padding: 0.2em 0 0.3em;
+  text-align: center;
+  font-size: 1.25em;
+  font-weight: bold;
+}
+
+.infobox .image {
+  padding: 0.3em 0 0.5em;
+  text-align: center;
+}
+
+.image img {
+  max-width: 100%;
+  height: auto;
+}
+
+.infobox th,
+.infobox td {
+  padding: 0.15em 0.3em;
+  vertical-align: top;
+  text-align: left;
+}
+
+.infobox th[scope="row"] {
+  width: 35%;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 1em;
+  }
+}

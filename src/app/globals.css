@@ -1,47 +1,88 @@
-/* Colours are "r, g, b" triples so they can be used as rgb(...) or rgba(..., alpha). */
+/* Charter where it's installed (Apple devices; many Linux systems), then close
+   relatives. No web fonts are downloaded. https://modernfontstacks.com */
 :root {
-  --terminal-color: 255, 255, 255;
-  --text-color: 0, 0, 0;
-  --background-color: 225, 225, 225;
-  --link-color: 100, 100, 255;
-  --font-size: 24px;
+  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+
+  --text: #202122;
+  --muted: #54595d;
+  --background: #ffffff;
+  --surface: #f8f9fa;
+  --border: #a2a9b1;
+  --border-light: #c8ccd1;
+  --link: #3366cc;
+  --link-visited: #795cb2;
+
+  color-scheme: light dark;
 }
 
-:root[data-theme="dark"] {
-  --terminal-color: 0, 0, 0;
-  --text-color: 0, 255, 0;
-  --background-color: 30, 30, 30;
-  --link-color: 255, 100, 100;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #eaecf0;
+    --muted: #a2a9b1;
+    --background: #101418;
+    --surface: #1b1f24;
+    --border: #54595d;
+    --border-light: #3a3f45;
+    --link: #88a3e8;
+    --link-visited: #a799cd;
+  }
 }
 
-html,
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1em;
+}
+
 body {
-  height: 100%;
   margin: 0;
-}
-
-body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "Courier New", Courier, monospace;
-  font-size: var(--font-size);
-  color: rgb(var(--text-color));
-  background-color: rgb(var(--background-color));
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
 }
 
 a {
-  color: rgb(var(--link-color));
-  font-weight: bold;
+  color: var(--link);
   text-decoration: none;
+}
+
+a:visited {
+  color: var(--link-visited);
 }
 
 a:hover {
   text-decoration: underline;
 }
 
-@media (max-width: 700px) {
-  :root {
-    --font-size: 16px;
+/* Small arrow after links that leave the site. */
+a.external::after {
+  content: "↗";
+  margin-left: 0.1em;
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 0;
+  opacity: 0.6;
+}
+
+sup.reference {
+  font-size: 0.75em;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+sup.reference a,
+sup.reference a:visited {
+  color: var(--link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
