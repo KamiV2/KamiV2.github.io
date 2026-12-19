@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Karun Ram",
   description:
-    "Karun Ram is a quantitative researcher at Optiver and a Dartmouth College graduate in mathematics and computer science.",
+    "Karun Ram is Head of Engineering at Axiom Math and a Dartmouth College graduate in mathematics and computer science.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

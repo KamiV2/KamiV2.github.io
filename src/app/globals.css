@@ -1,30 +1,38 @@
-/* Charter where it's installed (Apple devices; many Linux systems), then close
-   relatives. No web fonts are downloaded. https://modernfontstacks.com */
+/* Serif: Charter where installed (Apple devices, many Linux systems), then close
+   relatives; sans: Helvetica Neue / the system UI face. No web fonts are downloaded. */
 :root {
   --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  --font-sans: "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
-  --text: #202122;
-  --muted: #54595d;
+  --text: #141414;
+  --muted: #525252;
+  --subtle: #8c8c8c;
   --background: #ffffff;
-  --surface: #f8f9fa;
-  --border: #a2a9b1;
-  --border-light: #c8ccd1;
-  --link: #3366cc;
-  --link-visited: #795cb2;
+  --surface: #f7f7f7;
+  --line: #e0e0e0;
+  --accent: #3d6cf0;
+  --accent-soft: #9cb7ff;
+  --button: #262626;
+  --button-text: #ffffff;
+
+  --container: 1180px;
+  --header-height: 72px;
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #eaecf0;
-    --muted: #a2a9b1;
-    --background: #101418;
-    --surface: #1b1f24;
-    --border: #54595d;
-    --border-light: #3a3f45;
-    --link: #88a3e8;
-    --link-visited: #a799cd;
+    --text: #ededed;
+    --muted: #a3a3a3;
+    --subtle: #737373;
+    --background: #0d0d0e;
+    --surface: #17171a;
+    --line: #2b2b2f;
+    --accent: #8eaeff;
+    --accent-soft: #5676cf;
+    --button: #ededed;
+    --button-text: #0d0d0e;
   }
 }
 
@@ -34,51 +42,42 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1em;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
 }
 
 body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
 }
 
 a {
-  color: var(--link);
+  color: var(--accent);
   text-decoration: none;
-}
-
-a:visited {
-  color: var(--link-visited);
 }
 
 a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Small arrow after links that leave the site. */
-a.external::after {
-  content: "↗";
-  margin-left: 0.1em;
-  font-size: 0.7em;
-  vertical-align: super;
-  line-height: 0;
-  opacity: 0.6;
+b,
+strong {
+  font-weight: 500;
 }
 
 sup.reference {
-  font-size: 0.75em;
+  margin-left: 0.1em;
+  font-size: 0.7em;
+  font-weight: 400;
   line-height: 0;
-  white-space: nowrap;
-}
-
-sup.reference a,
-sup.reference a:visited {
-  color: var(--link);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,8 +5,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: "0 12 * * *" # daily, to pick up new GitHub repos in the Projects table
 
 permissions:
   contents: read
@@ -20,20 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # the Projects table is fetched from the GitHub API at build time
+      - name: Install Lean
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Generate site
+        run: lean --run Site.lean
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
-          path: out
+          path: build
 
   deploy:
     # Pull requests only build (as a check); pushes to main also deploy.

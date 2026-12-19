@@ -1,14 +1,20 @@
+import Arrow from "@/components/Arrow";
 import Infobox from "@/components/Infobox";
+import LinkRows from "@/components/LinkRows";
 import RichText from "@/components/RichText";
+import SiteHeader from "@/components/SiteHeader";
 import TableOfContents, { type TocItem } from "@/components/TableOfContents";
 import {
   categories,
+  contact,
   externalLinks,
   lead,
+  navSections,
   projectsSectionId,
   references,
   repoUrl,
   sections,
+  summary,
   title,
   type Section,
 } from "@/content/article";
@@ -33,6 +39,9 @@ function tocItems(): TocItem[] {
   }));
 }
 
+const monthYear = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
 function Paragraphs({ body }: { body: string[] }) {
   return body.map((p, i) => (
     <p key={i}>
@@ -41,39 +50,22 @@ function Paragraphs({ body }: { body: string[] }) {
   ));
 }
 
-function ProjectsTable({ repos }: { repos: Repo[] }) {
-  return (
-    <table className={styles.wikitable}>
-      <thead>
-        <tr>
-          <th scope="col">Repository</th>
-          <th scope="col">Language</th>
-          <th scope="col">Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        {repos.map((repo) => (
-          <tr key={repo.id}>
-            <td>
-              <a href={repo.html_url} className="external" rel="noreferrer">
-                {repo.name}
-              </a>
-            </td>
-            <td>{repo.language ?? "—"}</td>
-            <td>{repo.description ?? "—"}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
 function ArticleSection({ section, repos }: { section: Section; repos: Repo[] }) {
   return (
-    <section>
+    <section className={styles.section}>
       <h2 id={section.id}>{section.title}</h2>
       <Paragraphs body={section.body} />
-      {section.id === projectsSectionId && <ProjectsTable repos={repos} />}
+      {section.id === projectsSectionId && (
+        <LinkRows
+          rows={repos.map((repo) => ({
+            key: repo.id,
+            title: repo.name,
+            href: repo.html_url,
+            meta: [monthYear(repo.pushed_at), ...(repo.language ? [repo.language] : [])],
+            description: repo.description,
+          }))}
+        />
+      )}
       {section.subsections?.map((sub) => (
         <section key={sub.id}>
           <h3 id={sub.id}>{sub.title}</h3>
@@ -94,56 +86,51 @@ const editedOn = new Date().toLocaleDateString("en-GB", {
 export default async function Page() {
   const repos = await getRepos();
   const toc = tocItems();
+  const nav = sections.filter((s) => navSections.includes(s.id)).map(({ id, title }) => ({ id, title }));
 
   return (
-    <div className={styles.page} id="top">
-      <header className={styles.header}>
-        <a href="#top" className={styles.wordmark}>
-          <span className={styles.wordmarkName}>KamiV2</span>
-          <span className={styles.wordmarkTagline}>The personal encyclopedia</span>
-        </a>
-      </header>
+    <>
+      <SiteHeader name={title} items={nav} />
 
-      <div className={styles.layout}>
-        <aside className={styles.sidebar}>
-          <TableOfContents items={toc} />
-        </aside>
-
-        <main className={styles.main}>
+      <main id="top">
+        <section className={styles.hero}>
+          <p className={styles.eyebrow}>From KamiV2, the personal encyclopedia</p>
           <h1 className={styles.title}>{title}</h1>
-          <nav className={styles.tabs} aria-label="Page tools">
-            <ul>
-              <li className={styles.selected}>Article</li>
-              <li>
-                <a href="mailto:karun.ram.25@dartmouth.edu">Talk</a>
-              </li>
-            </ul>
-            <ul>
-              <li className={styles.selected}>Read</li>
-              <li>
-                <a href={repoUrl}>View source</a>
-              </li>
-              <li>
-                <a href={`${repoUrl}/commits/main`}>View history</a>
-              </li>
-            </ul>
-          </nav>
+          <p className={styles.summary}>{summary}</p>
+          <div className={styles.actions}>
+            <a className={styles.primary} href={contact.email}>
+              Get in touch <Arrow diagonal />
+            </a>
+            <a className={styles.secondary} href={contact.github} rel="noreferrer">
+              GitHub <Arrow diagonal />
+            </a>
+          </div>
+        </section>
 
-          <article className={styles.content}>
-            <p className={styles.tagline}>From KamiV2, the personal encyclopedia</p>
+        <div className={styles.layout}>
+          <aside className={styles.sidebar}>
+            <TableOfContents items={toc} />
+          </aside>
+
+          <div className={styles.facts}>
             <Infobox />
-            <Paragraphs body={lead} />
+          </div>
+
+          <article className={styles.article}>
+            <div className={styles.lead}>
+              <Paragraphs body={lead} />
+            </div>
 
             <details className={styles.inlineToc}>
               <summary>Contents</summary>
-              <TableOfContents items={toc} />
+              <TableOfContents items={toc} heading={false} />
             </details>
 
             {sections.map((section) => (
               <ArticleSection key={section.id} section={section} repos={repos} />
             ))}
 
-            <section>
+            <section className={styles.section}>
               <h2 id="references">References</h2>
               <ol className={styles.references}>
                 {references.map((ref) => (
@@ -154,19 +141,20 @@ export default async function Page() {
               </ol>
             </section>
 
-            <section>
+            <section className={styles.section}>
               <h2 id="external-links">External links</h2>
-              <ul>
-                {externalLinks.map((link, i) => (
-                  <li key={i}>
-                    <RichText text={link} />
-                  </li>
-                ))}
-              </ul>
+              <LinkRows
+                rows={externalLinks.map((link) => ({
+                  key: link.label,
+                  title: link.label,
+                  href: link.href,
+                  meta: [link.detail],
+                }))}
+              />
             </section>
 
             <div className={styles.categories}>
-              <span>Categories:</span>
+              <span>Categories</span>
               <ul>
                 {categories.map((c) => (
                   <li key={c}>{c}</li>
@@ -174,15 +162,33 @@ export default async function Page() {
               </ul>
             </div>
           </article>
+        </div>
+      </main>
 
-          <footer className={styles.footer}>
-            <p>This page was last edited on {editedOn}.</p>
-            <p>
-              Built with Next.js and published from <a href={repoUrl}>GitHub</a>.
-            </p>
-          </footer>
-        </main>
-      </div>
-    </div>
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <p>
+            © {new Date().getUTCFullYear()} {title} · Last edited {editedOn}
+          </p>
+          <ul>
+            <li>
+              <a href={repoUrl}>Source</a>
+            </li>
+            <li>
+              <a href={`${repoUrl}/commits/main`}>History</a>
+            </li>
+            <li>
+              <a href={contact.email}>Email</a>
+            </li>
+            <li>
+              <a href={contact.github}>GitHub</a>
+            </li>
+            <li>
+              <a href={contact.linkedin}>LinkedIn</a>
+            </li>
+          </ul>
+        </div>
+      </footer>
+    </>
   );
 }

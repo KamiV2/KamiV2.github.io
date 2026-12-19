@@ -4,10 +4,15 @@ import { references } from "@/content/article";
 // [text](url) | **bold** | *italic* | [^footnote]
 const TOKEN = /\[\^([\w-]+)\]|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
 
+/** Hide footnote markers entirely. */
+export const noRefs: RefRenderer = () => null;
+
 const refNumber = new Map(references.map((r, i) => [r.id, i + 1]));
 
 /** Renders the markup described at the top of src/content/article.ts. */
-export default function RichText({ text }: { text: string }) {
+type RefRenderer = (ref: { id: string; n: number; text: string; key: number }) => ReactNode;
+
+export default function RichText({ text, renderRef }: { text: string; renderRef?: RefRenderer }) {
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(TOKEN)) {
@@ -17,7 +22,9 @@ export default function RichText({ text }: { text: string }) {
     if (ref) {
       const n = refNumber.get(ref);
       if (!n) throw new Error(`Unknown reference "${ref}" in: ${text}`);
-      parts.push(
+      if (renderRef) {
+        parts.push(renderRef({ id: ref, n, text: references[n - 1].text, key: at }));
+      } else parts.push(
         <sup key={at} className="reference">
           <a href={`#cite-note-${ref}`}>[{n}]</a>
         </sup>,
@@ -25,7 +32,7 @@ export default function RichText({ text }: { text: string }) {
     } else if (href) {
       const external = /^https?:/.test(href);
       parts.push(
-        <a key={at} href={href} {...(external ? { className: "external", rel: "noreferrer" } : {})}>
+        <a key={at} href={href} {...(external ? { rel: "noreferrer" } : {})}>
           {linkText}
         </a>,
       );

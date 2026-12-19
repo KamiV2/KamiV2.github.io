@@ -1,49 +1,44 @@
-.infobox {
-  float: right;
-  clear: right;
-  width: 22em;
-  margin: 0 0 1em 1.4em;
-  padding: 0.2em;
-  border: 1px solid var(--border);
-  border-spacing: 0.2em;
-  background: var(--surface);
-  font-size: 0.88em;
-  line-height: 1.5;
+.card {
+  border: 1px solid var(--line);
+  background: var(--background);
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
-.infobox .title {
-  padding: 0.2em 0 0.3em;
-  text-align: center;
-  font-size: 1.25em;
-  font-weight: bold;
-}
-
-.infobox .image {
-  padding: 0.3em 0 0.5em;
-  text-align: center;
-}
-
-.image img {
-  max-width: 100%;
+.photo {
+  display: block;
+  width: 100%;
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
 }
 
-.infobox th,
-.infobox td {
-  padding: 0.15em 0.3em;
-  vertical-align: top;
-  text-align: left;
+.name {
+  margin: 0;
+  padding: 1rem 1.25rem 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
 }
 
-.infobox th[scope="row"] {
-  width: 35%;
-  white-space: nowrap;
+.card dl {
+  margin: 0;
 }
 
-@media (max-width: 720px) {
-  .infobox {
-    float: none;
-    width: 100%;
-    margin: 0 0 1em;
-  }
+.row {
+  padding: 0.65rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.row dt {
+  margin-bottom: 0.1rem;
+  color: var(--subtle);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.row dd {
+  margin: 0;
 }

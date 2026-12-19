@@ -7,6 +7,7 @@ export type Repo = {
   description: string | null;
   language: string | null;
   fork: boolean;
+  pushed_at: string;
 };
 
 /**

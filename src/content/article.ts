@@ -10,14 +10,27 @@ export const hiddenRepos = ["waterfall", "equi", "spectral-arctic-buoys", "inter
 
 export const title = "Karun Ram";
 
+/** One-line summary under the title. */
+export const summary =
+  "Head of Engineering at Axiom Math. Mathematics and computer science at Dartmouth College, with research in the formal verification of concurrent algorithms.";
+
+export const contact = {
+  email: "mailto:karun.ram.25@dartmouth.edu",
+  github: "https://github.com/KamiV2",
+  linkedin: "https://www.linkedin.com/in/karun-ram/",
+};
+
+/** Top-level sections linked from the header. */
+export const navSections = ["education", "career", "research", "projects"];
+
 export const infobox = {
   image: { alt: "Karun Ram" },
   rows: [
     { label: "Education", value: "[Dartmouth College](https://home.dartmouth.edu) (2025)" },
     { label: "Fields", value: "Mathematics, computer science" },
-    { label: "Occupation", value: "Quantitative researcher" },
-    { label: "Employer", value: "[Optiver](https://www.optiver.com)" },
-    { label: "Based in", value: "Austin, Texas" },
+    { label: "Occupation", value: "Head of Engineering" },
+    { label: "Employer", value: "[Axiom Math](https://axiommath.ai/)" },
+    { label: "Office", value: "Palo Alto, California" },
     { label: "Known for", value: "Machine-verified proof of the Jayanti–Tarjan union-find object" },
     { label: "Awards", value: "Neukom Institute Prize (2nd place)" },
     { label: "Website", value: "[github.com/KamiV2](https://github.com/KamiV2)" },
@@ -25,10 +38,66 @@ export const infobox = {
 };
 
 export const lead = [
-  "**Karun Ram** is a quantitative researcher at [Optiver](https://www.optiver.com) in Austin, Texas, working on strategy for low-latency trading systems.[^optiver] A 2025 graduate of [Dartmouth College](https://home.dartmouth.edu) with a double major in mathematics and computer science, Ram wrote a senior thesis giving the first fully machine-verified proof of correctness for the Jayanti–Tarjan concurrent union-find object.[^thesis]",
+  "**Karun Ram** is Head of Engineering at [Axiom Math](https://axiommath.ai/) in Palo Alto, California. He leads 25+ engineers working on model training, infrastructure, and agent research. A 2025 graduate of [Dartmouth College](https://home.dartmouth.edu) with a double major in mathematics and computer science, Ram wrote a senior thesis giving the first fully machine-verified proof of correctness for the Jayanti–Tarjan concurrent union-find object.[^thesis]",
   "Ram's interests span abstract algebra, theoretical computer science and, more broadly, problem-solving of every kind — from difficult conceptual mathematics to building algorithms and software for real-world problems.",
 ];
 
+export type Position = {
+  role: string;
+  org: string;
+  url: string;
+  place: string;
+  dates: string;
+  note: string;
+};
+
+/** Structured career data, for layouts that show a timeline instead of prose. */
+export const education = {
+  school: "Dartmouth College",
+  url: "https://home.dartmouth.edu",
+  detail: "Bachelor of Arts in Mathematics and Computer Science",
+  year: "2025",
+  honors: "Thesis awarded high honors; Neukom Institute Prize, 2nd place; Lovelace Scholar.",
+};
+
+const axiom = { org: "Axiom Math", url: "https://axiommath.ai/", place: "Palo Alto, CA" };
+const optiver = { org: "Optiver", url: "https://www.optiver.com" };
+export const positions: Position[] = [
+  {
+    ...axiom,
+    role: "Head of Engineering",
+    dates: "Dec 2026 – Present",
+    note: "Model training, infrastructure, and agent research",
+  },
+  {
+    ...axiom,
+    role: "Member of Technical Staff",
+    dates: "Mar 2026 – Dec 2026",
+    note: "Building a superintelligent reasoner",
+  },
+  {
+    ...optiver,
+    role: "Quantitative Researcher",
+    dates: "Aug 2025 – Feb 2026",
+    note: "Delta One (HFT)",
+    place: "Austin, TX",
+  },
+  {
+    org: education.school,
+    url: education.url,
+    role: "Research Assistant",
+    dates: "Jan 2024 – Jun 2025",
+    note: "Distributed computing and verification",
+    place: "Hanover, NH",
+  },
+  {
+    ...optiver,
+    role: "Quantitative Trading Intern",
+    dates: "Jun 2024 – Aug 2024",
+    note: "Options theory, trading bots, and simulated trading",
+    place: "Chicago, IL",
+  },
+];
 export type Section = {
   id: string;
   title: string;
@@ -46,7 +115,7 @@ export const sections: Section[] = [
     id: "education",
     title: "Education",
     body: [
-      "Ram attended [Dartmouth College](https://home.dartmouth.edu), graduating in 2025 with a double major in mathematics and computer science.[^thesis] Outside of coursework, Ram did research in theoretical computer science on the formal verification of distributed algorithms, worked as a teaching assistant in the computer science department, and played a range of recreational sports.",
+      "Ram attended [Dartmouth College](https://home.dartmouth.edu) from 2021 to 2025, earning a Bachelor of Arts in Mathematics and Computer Science.[^thesis] He participated in Dartmouth Quant Club and Dartmouth Tech Consulting Group and served as a teaching assistant for Discrete Mathematics, Algorithms, and Randomized Algorithms.",
     ],
   },
   {
@@ -63,11 +132,21 @@ export const sections: Section[] = [
         ],
       },
       {
+        id: "dartmouth-research",
+        title: "Dartmouth College",
+        body: ["From January 2024 to June 2025, Ram worked as a research assistant in distributed computing and verification at Dartmouth College in Hanover, New Hampshire."],
+      },
+      {
         id: "optiver",
         title: "Optiver",
         body: [
-          "Ram joined Optiver's Austin office as a quantitative researcher in August 2025, working in Delta One.[^optiver]",
+          "From August 2025 to February 2026, Ram worked on high-frequency trading as a quantitative researcher on Optiver’s Delta One team in Austin.[^optiver]",
         ],
+      },
+      {
+        id: "axiom",
+        title: "Axiom Math",
+        body: ["Ram joined [Axiom Math](https://axiommath.ai/) as a Member of Technical Staff in March 2026. In December 2026, he became Head of Engineering, leading 25+ engineers across model training, infrastructure, and agent research."],
       },
     ],
   },
@@ -126,9 +205,9 @@ export const references: { id: string; text: string }[] = [
 ];
 
 export const externalLinks = [
-  "[KamiV2](https://github.com/KamiV2) on GitHub",
-  "[Karun Ram](https://www.linkedin.com/in/karun-ram/) on LinkedIn",
-  "[Email](mailto:karun.ram.25@dartmouth.edu)",
+  { label: "GitHub", detail: "github.com/KamiV2", href: "https://github.com/KamiV2" },
+  { label: "LinkedIn", detail: "linkedin.com/in/karun-ram", href: "https://www.linkedin.com/in/karun-ram/" },
+  { label: "Email", detail: "karun.ram.25@dartmouth.edu", href: "mailto:karun.ram.25@dartmouth.edu" },
 ];
 
 export const categories = [

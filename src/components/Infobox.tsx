@@ -4,29 +4,22 @@ import portrait from "@/assets/me.jpg";
 import RichText from "./RichText";
 import styles from "./Infobox.module.css";
 
+/** The facts card: portrait, name, then label/value rows. */
 export default function Infobox() {
   return (
-    <table className={styles.infobox}>
-      <tbody>
-        <tr>
-          <th colSpan={2} scope="colgroup" className={styles.title}>
-            {title}
-          </th>
-        </tr>
-        <tr>
-          <td colSpan={2} className={styles.image}>
-            <Image src={portrait} alt={infobox.image.alt} width={220} priority />
-          </td>
-        </tr>
+    <aside className={styles.card} aria-label={`${title} at a glance`}>
+      <Image className={styles.photo} src={portrait} alt={infobox.image.alt} sizes="280px" priority />
+      <p className={styles.name}>{title}</p>
+      <dl>
         {infobox.rows.map((row) => (
-          <tr key={row.label}>
-            <th scope="row">{row.label}</th>
-            <td>
+          <div key={row.label} className={styles.row}>
+            <dt>{row.label}</dt>
+            <dd>
               <RichText text={row.value} />
-            </td>
-          </tr>
+            </dd>
+          </div>
         ))}
-      </tbody>
-    </table>
+      </dl>
+    </aside>
   );
 }
