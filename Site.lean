@@ -755,6 +755,7 @@ body { margin: 0; background: var(--background); color: var(--text); font-family
   position: absolute;
   inset: -3.5rem;
   --feather: 3.5rem;
+  opacity: .75;
   background: var(--background);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent),
     linear-gradient(transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
@@ -765,7 +766,7 @@ body { margin: 0; background: var(--background); color: var(--text); font-family
 }
 footer::before { inset: -1.5rem -2.5rem; --feather: 1.5rem; }
 @media (max-width: 53rem) {
-  .resume article::before { inset: -1.5rem; --feather: 1.5rem; }
+  .resume article::before { inset: -1.5rem; --feather: 1.5rem; opacity: .92; }
 }
 footer {
   position: absolute;
@@ -794,13 +795,18 @@ footer {
 .resume dialog button:hover { color: var(--text); }
 .resume code { font: .86em Menlo, Consolas, monospace; }
 @media (max-width: 53rem) {
-  .resume { padding: 3rem 1.5rem 5rem; }
-  .resume article { grid-template-columns: 23% minmax(0, 1fr); align-items: center; gap: 1rem 5%; max-width: 37rem; }
-  .resume img { grid-row: 1; margin: 0; aspect-ratio: 4 / 5; max-width: 6rem; }
-  .resume article > div { grid-column: 1 / -1; }
+  .resume { place-items: start center; padding: 3.5rem 1.5rem 5rem; }
+  .resume article { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .9rem; max-width: 37rem; }
+  .resume img { margin: 0; aspect-ratio: 4 / 5; width: 8rem; max-width: 8rem; }
+  .resume article > div { justify-self: stretch; }
   .resume header { display: contents; }
-  .resume nav { grid-column: 1 / -1; margin: 0; gap: 1.1rem; }
+  .resume nav { margin: 0; gap: .4rem 1.1rem; justify-content: center; }
   .resume h1 { font-size: 1.6rem; }
+  .single-line li { white-space: normal; }
+  .theme { right: .75rem; bottom: .75rem; border-radius: 1rem; padding: .25rem .7rem; background: var(--background); }
+}
+@media (max-width: 23rem) {
+  .resume nav { gap: .4rem .7rem; font-size: .9rem; }
 }
 "#
 
