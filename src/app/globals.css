@@ -1,0 +1,47 @@
+/* Colours are "r, g, b" triples so they can be used as rgb(...) or rgba(..., alpha). */
+:root {
+  --terminal-color: 255, 255, 255;
+  --text-color: 0, 0, 0;
+  --background-color: 225, 225, 225;
+  --link-color: 100, 100, 255;
+  --font-size: 24px;
+}
+
+:root[data-theme="dark"] {
+  --terminal-color: 0, 0, 0;
+  --text-color: 0, 255, 0;
+  --background-color: 30, 30, 30;
+  --link-color: 255, 100, 100;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: var(--font-size);
+  color: rgb(var(--text-color));
+  background-color: rgb(var(--background-color));
+}
+
+a {
+  color: rgb(var(--link-color));
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --font-size: 16px;
+  }
+}

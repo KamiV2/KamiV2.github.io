@@ -1,0 +1,71 @@
+.pager {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  height: 80%;
+  border: 1px solid rgb(var(--text-color));
+  overflow: hidden;
+}
+
+.title {
+  padding: 16px;
+  font-weight: bold;
+}
+
+.viewport {
+  position: relative; /* lines' offsetTop is measured against this box */
+  flex: 1;
+  overflow: hidden;
+  line-height: 24px;
+  overflow-wrap: break-word;
+}
+
+.viewport a {
+  text-decoration: underline;
+}
+
+.endSpacer {
+  height: 100%;
+}
+
+.line {
+  display: flex;
+  align-items: flex-start;
+  padding: 4px 0;
+}
+
+.line:hover {
+  background-color: rgba(var(--text-color), 0.2);
+}
+
+.line p {
+  margin: 0;
+  padding-right: 8px;
+  min-width: 0;
+}
+
+.lineNumber {
+  flex: none;
+  width: 48px;
+  margin-right: 10px;
+  text-align: right;
+  opacity: 0.2;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 16px;
+  padding: 8px;
+  font-size: calc(var(--font-size) * 0.8);
+  font-weight: bold;
+  color: rgb(var(--terminal-color));
+  background-color: rgb(var(--text-color));
+}
+
+.status button {
+  all: unset;
+  cursor: pointer;
+}

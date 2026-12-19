@@ -1,0 +1,50 @@
+.terminal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 85%;
+  height: 85%;
+  padding: 24px 24px 18px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgb(var(--terminal-color));
+  box-shadow: 0 0 100px rgba(var(--text-color), 0.1);
+}
+
+.output {
+  width: 100%;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.form {
+  width: 100%;
+}
+
+.input {
+  width: 50%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.dashList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashList li {
+  position: relative;
+  padding-left: 32px;
+}
+
+.dashList li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
