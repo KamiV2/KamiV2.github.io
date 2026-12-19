@@ -12,7 +12,7 @@ Open [the local preview](http://127.0.0.1:3001/). Rerun the Lean command after e
 
 ## Editing the site
 
-Edit the data at the top of [Site.lean](Site.lean). A publication without a URL renders as plain text. `tabTitles` lists the tabs, and each one needs a `panel` or `section` with the same title. Linked PDFs live in `papers/`. The page itself uses a small Lean DSL.
+Edit the data at the top of [Site.lean](Site.lean). A publication without a URL renders as plain text. `tabTitles` lists the tabs, and each one needs a `panel` or `section` with the same title. Linked PDFs live in `papers/`. The Writing tab lists `posts` and is only built when `SHOW_WRITING=true`. The deploy reads it from the repository variable of that name, so `gh variable set SHOW_WRITING --body true` followed by a redeploy publishes it. Locally, prefix the Lean command with `SHOW_WRITING=true`. The page itself uses a small Lean DSL.
 
 ```lean
 def papers := web[

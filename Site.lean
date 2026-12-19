@@ -23,6 +23,19 @@ elab "record_site " id:ident "{" cmds:command* "}" : command => do
       modify fun s => {s with messages := s.messages.toList.foldl (fun acc m => if m.isTrace then acc else acc.add m) old}
   elabCommand (← `(def $id : List (Nat × String) := [$logs,*]))
 
+-- Read at elaboration time, so the theorems below check the page being built.
+-- Set the repository variable SHOW_WRITING to "true" to publish the Writing tab.
+open Lean in
+elab "env_flag " key:str : term => do
+  return toExpr ((← IO.getEnv key.getString) == some "true")
+
+def showWriting : Bool := env_flag "SHOW_WRITING"
+
+structure Post where
+  title : String
+  url : String
+  byline : String
+
 structure Publication where
   title : String
   note : String
@@ -44,6 +57,12 @@ def publications : List Publication := [
     url := some "https://digitalcommons.dartmouth.edu/cs_senior_theses/53/" }
 ]
 
+def posts : List Post := [
+  { title := "Placeholder post"
+    url := "https://example.com/"
+    byline := "December 2026" }
+]
+
 def contacts := [
   ("GitHub", "https://github.com/KamiV2"),
   ("LinkedIn", "https://www.linkedin.com/in/karun-ram/"),
@@ -51,7 +70,8 @@ def contacts := [
 ]
 
 -- The tab bar. A theorem below checks that each title names a panel.
-def tabTitles := ["About", "Publications", "Projects", "Contact"]
+def tabTitles := ["About", "Publications", "Projects"] ++
+  (if showWriting then ["Writing"] else []) ++ ["Contact"]
 
 def escape (s : String) : String :=
   (((s.replace "&" "&amp;").replace "<" "&lt;").replace ">" "&gt;").replace "\"" "&quot;"
@@ -299,6 +319,12 @@ def formalizations := web[row {
 def work := View.panel "Projects"
   (View.collection .wrap (children [vertexCover, euler, seaweed, formalizations]))
 
+def postCard (p : Post) :=
+  web[row { link p.title p.url, caption { text p.byline } }]
+
+def writing : View .block :=
+  if showWriting then web[section "Writing" .wrap for posts using postCard] else .empty
+
 def contactCard (c : String × String) :=
   web[row { link c.1 c.2 }]
 
@@ -310,6 +336,7 @@ def content := web[stack {
   embed about,
   embed papers,
   embed work,
+  embed writing,
   embed reach
 }]
 

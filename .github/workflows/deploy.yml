@@ -25,6 +25,9 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
       - name: Generate site
         run: lean --run Site.lean
+        env:
+          # Repository variable; "true" publishes the Writing tab.
+          SHOW_WRITING: ${{ vars.SHOW_WRITING }}
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
